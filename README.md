@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cortex AI OS
 
 AI-Native Knowledge Operating System
@@ -10,3 +11,4 @@ Cortex is a modern AI-powered knowledge operating system designed for intelligen
 - Backend: FastAPI
 - Database: PostgreSQL
 - AI Layer: NLP + Vector Search
+
