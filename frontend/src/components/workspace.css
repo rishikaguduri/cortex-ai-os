@@ -77,15 +77,16 @@
 .cx-link { background: none; border: none; font-size: 13px; margin-top: 17px; cursor: pointer; }
 .cx-loading { display: grid; place-items: center; }
 @media (max-width: 900px) {
-  .cx-app { grid-template-columns: 1fr; }
-  .cx-sidebar { position: static; height: auto; gap: 13px; padding: 16px; border-right: 0; border-bottom: 1px solid #243044; }
+  .cx-app { grid-template-columns: minmax(0, 1fr); }
+  .cx-sidebar { position: static; min-width: 0; height: auto; gap: 13px; padding: 16px; border-right: 0; border-bottom: 1px solid #243044; }
   .cx-side-heading { display: none; }
-  .cx-sidebar nav { display: flex; overflow-x: auto; gap: 5px; }
+  .cx-sidebar nav { display: flex; min-width: 0; overflow-x: auto; gap: 5px; }
   .cx-nav { padding: 10px; white-space: nowrap; font-size: 13px; }
   .cx-side-bottom { display: flex; align-items: center; flex-wrap: wrap; }
   .cx-side-bottom .cx-secondary { margin-left: auto; }
 }
 @media (max-width: 570px) {
+  .cx-sidebar nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; }
   .cx-header { flex-direction: column; }
   .cx-pills { justify-content: flex-start; }
   .cx-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }

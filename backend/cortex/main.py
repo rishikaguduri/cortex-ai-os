@@ -201,7 +201,7 @@ def search_question(data, user):
     rows = candidates(user, data.document_id)
     if not rows:
         return []
-    return rank(embed([query])[0], rows, data.limit)
+    return rank(embed([query])[0], rows, data.limit, query_text=query)
 
 
 @app.post("/api/search")

@@ -25,7 +25,7 @@ class ModelError(RuntimeError):
 def embedding_key():
     if settings.EMBEDDING_MODEL:
         return "model:" + settings.MODEL_BASE_URL + ":" + settings.EMBEDDING_MODEL
-    return "local-hash-v1"
+    return "local-hash-v2"
 
 
 def _model_request(endpoint, payload):
@@ -50,17 +50,29 @@ def normalize(vector):
     return [value / norm for value in vector] if norm else vector
 
 
-def local_vector(text, dimensions=512):
-    tokens = [
-        word for word in re.findall(r"[^\W_]+", text.casefold())
-        if word not in STOP_WORDS and len(word) > 1
-    ]
+def local_terms(text):
+    words = re.findall(r"[^\W_]+", text.casefold())
+    terms = []
+    for word in words:
+        if word in STOP_WORDS or len(word) < 2:
+            continue
+        if len(word) > 4 and word.endswith("ies"):
+            word = word[:-3] + "y"
+        elif len(word) > 3 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+            word = word[:-1]
+        terms.append(word)
+    return terms
+
+
+def local_vector(text, dimensions=2048):
+    tokens = local_terms(text)
     features = tokens + [a + "_" + b for a, b in zip(tokens, tokens[1:])]
     vector = [0.0] * dimensions
     for feature, count in Counter(features).items():
         digest = hashlib.blake2b(feature.encode(), digest_size=8).digest()
         index = int.from_bytes(digest[:4], "little") % dimensions
-        vector[index] += (1 + math.log(count)) * (1 if digest[4] % 2 else -1)
+        weight = 0.35 if "_" in feature else 1.0
+        vector[index] += weight * (1 + math.log(count)) * (1 if digest[4] % 2 else -1)
     return normalize(vector)
 
 
@@ -83,10 +95,15 @@ def embed(texts):
     return vectors
 
 
-def rank(query_vector, rows, limit=5):
+def rank(query_vector, rows, limit=5, query_text=""):
     results = []
-    threshold = 0.25 if settings.EMBEDDING_MODEL else 0.08
+    semantic = bool(settings.EMBEDDING_MODEL)
+    threshold = 0.25 if semantic else 0.02
+    query_terms = set(local_terms(query_text))
     for row in rows:
+        # In lexical mode, exclude hash collisions that have no actual term overlap.
+        if not semantic and query_text and not query_terms.intersection(local_terms(row["content"])):
+            continue
         vector = json.loads(row["embedding"])
         if len(vector) != len(query_vector):
             continue
@@ -128,11 +145,11 @@ def answer(question, sources, operation="question"):
         except (IndexError, KeyError, TypeError, ValueError) as exc:
             raise ModelError("Invalid chat response") from exc
 
-    terms = set(re.findall(r"[^\W_]+", question.casefold())) - STOP_WORDS
+    terms = set(local_terms(question))
     passages = []
     for i, source in enumerate(sources, 1):
         sentences = re.split(r"(?<=[.!?])\s+", source["text"])
-        sentence = max(sentences, key=lambda s: len(terms.intersection(re.findall(r"[^\W_]+", s.casefold()))))
+        sentence = max(sentences, key=lambda s: len(terms.intersection(local_terms(s))))
         if operation == "summary":
             sentence = " ".join(sentences[:2])
         passages.append(f"[{i}] {sentence[:700]}")

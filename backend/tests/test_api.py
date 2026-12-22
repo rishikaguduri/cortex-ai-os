@@ -74,6 +74,16 @@ class CortexTests(unittest.TestCase):
         self.assertEqual(self.client.delete(f"/api/documents/{doc_id}", headers=auth).status_code, 200)
         self.assertEqual(self.client.get("/api/documents", headers=auth).json(), [])
 
+    def test_sample_natural_language_retrieval(self):
+        auth = self.account()
+        sample = (Path(__file__).resolve().parents[2] / "examples" / "cortex-notes.txt").read_text()
+        self.assertEqual(self.upload(auth, sample).status_code, 201)
+        result = self.client.post("/api/ask", headers=auth, json={"query": "How does Cortex retrieve evidence?"})
+        self.assertEqual(result.json()["mode"], "extractive", result.text)
+        self.assertIn("evidence", result.json()["answer"])
+        unrelated = self.client.post("/api/ask", headers=auth, json={"query": "pineapple thunderstorm"})
+        self.assertEqual(unrelated.json()["mode"], "no-evidence")
+
     def test_isolation(self):
         first, second = self.account("first@example.test"), self.account("second@example.test")
         doc_id = self.upload(first).json()["id"]

@@ -15,6 +15,12 @@ Cortex is a document knowledge workspace for indexing files, finding relevant ev
 
 Cortex runs without any paid API key in **local retrieval mode**. That mode uses deterministic hashed lexical vectors and returns relevant source passages, not generated LLM answers or neural semantic embeddings. Configure an embedding model and chat model to enable full RAG.
 
+## Workspace preview
+
+![Cortex workspace with a retrieved answer and evidence](docs/workspace.png)
+
+[View mobile research history](docs/workspace-mobile.png). Screenshots show the working local demo with the bundled example document.
+
 ## Architecture
 
 ```text
@@ -131,6 +137,16 @@ cd frontend
 npm ci
 npm run build
 ```
+
+To verify the browser workflow locally, build the frontend first, then install Playwright in the backend environment and run the smoke script from the repository root:
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/browser_smoke.py
+```
+
+It starts a temporary backend with a fresh local database, registers a test account, uploads the example, checks retrieval and history, and verifies the mobile viewport. No real account or model API key is required.
 
 ## Scope and limitations
 

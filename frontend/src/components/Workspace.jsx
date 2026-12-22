@@ -254,7 +254,7 @@ function Dashboard({ user, onLogout, initialHealth }) {
                     <textarea rows={3} value={query} onChange={e => setQuery(e.target.value)} required maxLength={2000}
                       placeholder={tab === "Ask Cortex" ? "What are the key findings in these documents?" : "Enter a topic or phrase…"} disabled={!!busy}/>
                   </label>
-                  <button className="cx-primary" disabled={!!busy || !query.trim()}>{tab === "Search" ? "Search documents" : "Ask Cortex"} <span aria-hidden="true">↗</span></button>
+                  <button className="cx-primary" disabled={!!busy || !query.trim()}>{tab === "Search" ? "Search documents" : "Ask Cortex"}</button>
                 </form>
               )}
             </section>
@@ -295,7 +295,7 @@ function Dashboard({ user, onLogout, initialHealth }) {
             {history.length ? history.map(item => <Answer key={item.id} result={item}/>) : <p className="cx-empty">Your answers and summaries will appear here.</p>}
           </section>
         )}
-        <footer className="cx-workspace-footer"><a href="/docs" target="_blank" rel="noreferrer">API reference ↗</a><span>Answers may be incomplete. Verify against the source excerpts.</span></footer>
+        <footer className="cx-workspace-footer"><a href="/docs" target="_blank" rel="noreferrer">API reference</a><span>Answers may be incomplete. Verify against the source excerpts.</span></footer>
       </main>
     </div>
   );
