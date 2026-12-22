@@ -25,8 +25,7 @@ function NeuralGrid() {
           </h2>
 
           <p className="mt-6 text-slate-400 text-lg max-w-3xl mx-auto leading-relaxed">
-            Cortex continuously maps semantic relationships, enterprise context,
-            and AI retrieval pathways into an intelligent neural infrastructure.
+            Conceptual visualization of how indexed passages connect to a central retrieval layer.
           </p>
 
         </motion.div>
@@ -39,8 +38,8 @@ function NeuralGrid() {
 
           {/* Nodes */}
           {nodes.map((_, index) => {
-            const top = Math.random() * 90;
-            const left = Math.random() * 90;
+            const top = ((index * 37 + 8) % 87);
+            const left = ((index * 53 + 13) % 89);
 
             return (
               <motion.div
@@ -51,9 +50,9 @@ function NeuralGrid() {
                   scale: [1, 1.4, 1],
                 }}
                 transition={{
-                  duration: 3 + Math.random() * 2,
+                  duration: 3 + (index % 5) * 0.4,
                   repeat: Infinity,
-                  delay: Math.random() * 2,
+                  delay: (index % 4) * 0.5,
                 }}
                 className="absolute w-3 h-3 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/50"
                 style={{

@@ -28,7 +28,7 @@ function CommandPanel() {
           </div>
 
           <p className="text-slate-500 text-sm">
-            Cortex Neural Command Interface
+            Cortex · interface preview
           </p>
 
         </div>
@@ -38,7 +38,7 @@ function CommandPanel() {
 
           {/* Input */}
           <div className="bg-slate-950/80 border border-slate-800 rounded-2xl px-5 py-4 text-slate-500">
-            Ask Cortex to retrieve enterprise intelligence...
+            Ask Cortex to retrieve knowledge from your documents…
           </div>
 
           {/* AI Activity */}
@@ -60,17 +60,17 @@ function CommandPanel() {
               </p>
 
               <h3 className="text-green-300 text-2xl font-bold mt-3">
-                Synced
+                Ready to index
               </h3>
             </div>
 
             <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-5">
               <p className="text-slate-500 text-sm">
-                AI Agents
+                Answer Mode
               </p>
 
               <h3 className="text-purple-300 text-2xl font-bold mt-3">
-                Running
+                Grounded
               </h3>
             </div>
 
@@ -80,7 +80,7 @@ function CommandPanel() {
           <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-5">
 
             <p className="text-slate-400 mb-4">
-              Live System Feed
+              Example retrieval workflow
             </p>
 
             <div className="space-y-3 text-sm">
@@ -91,7 +91,7 @@ function CommandPanel() {
                 </span>
 
                 <span className="text-cyan-300">
-                  24ms
+                  Example
                 </span>
               </div>
 
@@ -101,7 +101,7 @@ function CommandPanel() {
                 </span>
 
                 <span className="text-green-300">
-                  Online
+                  Example
                 </span>
               </div>
 
@@ -111,7 +111,7 @@ function CommandPanel() {
                 </span>
 
                 <span className="text-purple-300">
-                  Synced
+                  Ready to index
                 </span>
               </div>
 

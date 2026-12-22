@@ -41,19 +41,19 @@ function Hero() {
         {/* Description */}
         <p className="mt-8 text-slate-400 text-lg md:text-xl max-w-2xl leading-relaxed">
           An intelligent operating system for semantic knowledge retrieval,
-          enterprise collaboration, and AI-powered document understanding.
+          source-grounded answers, and AI-powered document understanding.
         </p>
 
         {/* Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
 
-          <button className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:scale-105 transition duration-300 shadow-lg shadow-white/10">
+          <a href="#/workspace" className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:scale-105 transition duration-300 shadow-lg shadow-white/10">
             Launch Workspace
-          </button>
+          </a>
 
-          <button className="border border-slate-700 bg-slate-900/40 backdrop-blur-md px-6 py-3 rounded-xl hover:bg-slate-800 transition duration-300">
+          <a href="#architecture" className="border border-slate-700 bg-slate-900/40 backdrop-blur-md px-6 py-3 rounded-xl hover:bg-slate-800 transition duration-300">
             View Architecture
-          </button>
+          </a>
 
         </div>
 

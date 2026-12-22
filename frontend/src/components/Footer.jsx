@@ -19,7 +19,7 @@ function Footer() {
 
             <p className="text-slate-400 mt-6 leading-relaxed">
               An AI-native operating system built for semantic intelligence,
-              enterprise knowledge retrieval, and intelligent collaboration.
+              document retrieval and grounded answers.
             </p>
 
           </div>
@@ -33,17 +33,11 @@ function Footer() {
               </h3>
 
               <div className="space-y-3 text-slate-400">
-                <p className="hover:text-white transition cursor-pointer">
-                  Features
-                </p>
+                <a className="block hover:text-white transition" href="#features">Features</a>
 
-                <p className="hover:text-white transition cursor-pointer">
-                  Architecture
-                </p>
+                <a className="block hover:text-white transition" href="#architecture">Architecture</a>
 
-                <p className="hover:text-white transition cursor-pointer">
-                  Security
-                </p>
+                <a className="block hover:text-white transition" href="#/workspace">Workspace</a>
               </div>
             </div>
 
@@ -53,17 +47,11 @@ function Footer() {
               </h3>
 
               <div className="space-y-3 text-slate-400">
-                <p className="hover:text-white transition cursor-pointer">
-                  Documentation
-                </p>
+                <a className="block hover:text-white transition" href="https://github.com/rishikaguduri/cortex-ai-os#readme">Documentation</a>
 
-                <p className="hover:text-white transition cursor-pointer">
-                  API Reference
-                </p>
+                <a className="block hover:text-white transition" href="/docs">API Reference</a>
 
-                <p className="hover:text-white transition cursor-pointer">
-                  Support
-                </p>
+                <a className="block hover:text-white transition" href="https://github.com/rishikaguduri/cortex-ai-os/issues">Issues</a>
               </div>
             </div>
 

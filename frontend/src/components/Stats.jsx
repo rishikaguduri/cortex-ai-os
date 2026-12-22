@@ -1,16 +1,16 @@
 function Stats() {
   const stats = [
     {
-      number: "12M+",
-      label: "Documents Indexed",
+      number: "5",
+      label: "Supported file formats",
     },
     {
-      number: "98.2%",
-      label: "Semantic Accuracy",
+      number: "2",
+      label: "Retrieval modes",
     },
     {
-      number: "24ms",
-      label: "Query Retrieval",
+      number: "3",
+      label: "Knowledge actions",
     },
   ];
 

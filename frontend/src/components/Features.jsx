@@ -10,12 +10,12 @@ function Features() {
     {
       title: "AI Workspace",
       description:
-        "Collaborate with intelligent assistants across projects and teams.",
+        "Ask questions, summarize documents, and save evidence-backed research in your workspace.",
     },
     {
       title: "Knowledge Retrieval",
       description:
-        "Retrieve enterprise knowledge instantly using vector-based search.",
+        "Find relevant excerpts using vector-based search.",
     },
   ];
 

@@ -5,27 +5,27 @@ function WorkflowTimeline() {
     {
       title: "Data Ingestion",
       description:
-        "Enterprise documents, APIs, and collaborative knowledge streams are continuously synchronized into Cortex.",
+        "Upload PDF, DOCX, text, Markdown and CSV files and extract readable text.",
     },
     {
       title: "Semantic Processing",
       description:
-        "AI models analyze relationships, context, metadata, and semantic meaning across the entire knowledge graph.",
+        "Extracted text is split into overlapping passages; a configured embedding model can represent their meaning.",
     },
     {
       title: "Vector Indexing",
       description:
-        "Documents are transformed into high-dimensional embeddings for intelligent retrieval and contextual search.",
+        "Store normalized vectors for each passage alongside document metadata.",
     },
     {
       title: "AI Retrieval",
       description:
-        "Cortex dynamically retrieves highly relevant knowledge using neural semantic understanding.",
+        "Rank passages by cosine similarity to the query and select the strongest evidence.",
     },
     {
       title: "Enterprise Intelligence",
       description:
-        "Teams interact with an intelligent operational layer capable of reasoning across organizational knowledge.",
+        "Return cited excerpts or configured model-generated answers and save the research history.",
     },
   ];
 

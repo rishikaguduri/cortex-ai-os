@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import Workspace from "./components/Workspace";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
@@ -9,6 +11,16 @@ import MissionStatement from "./components/MissionStatement";
 import Footer from "./components/Footer";
 
 function App() {
+  const [workspace, setWorkspace] = useState(window.location.hash === "#/workspace");
+  useEffect(() => {
+    const onHashChange = () => {
+      setWorkspace(window.location.hash === "#/workspace");
+      if (window.location.hash === "#/workspace" || !window.location.hash) window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+  if (workspace) return <Workspace />;
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-hidden">
 
@@ -24,19 +36,19 @@ function App() {
       <Stats />
 
       {/* Features */}
-      <Features />
+      <div id="features"><Features /></div>
 
       {/* Workspace */}
-      <WorkspacePreview />
+      <div id="workspace-preview"><WorkspacePreview /></div>
 
       {/* Neural Layer */}
-      <NeuralGrid />
+      <div id="intelligence"><NeuralGrid /></div>
 
       {/* Workflow */}
-      <WorkflowTimeline />
+      <div id="architecture"><WorkflowTimeline /></div>
 
       {/* Mission */}
-      <MissionStatement />
+      <div id="about"><MissionStatement /></div>
 
       {/* Footer */}
       <Footer />

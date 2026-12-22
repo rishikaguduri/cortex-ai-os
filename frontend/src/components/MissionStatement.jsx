@@ -35,20 +35,20 @@ function MissionStatement() {
           {/* Description */}
           <p className="mt-10 text-slate-400 text-xl leading-relaxed max-w-3xl mx-auto">
 
-            Cortex transforms fragmented enterprise knowledge into a continuously evolving intelligence system capable of semantic reasoning, contextual retrieval, and collaborative AI orchestration.
+            Cortex brings scattered documents into a single searchable workspace, with evidence-backed retrieval and optional model-generated answers.
 
           </p>
 
           {/* CTA */}
           <div className="mt-14 flex flex-col sm:flex-row justify-center gap-5">
 
-            <button className="bg-white text-black px-8 py-4 rounded-2xl font-semibold hover:scale-105 transition duration-300 shadow-2xl shadow-white/10">
+            <a href="#/workspace" className="bg-white text-black px-8 py-4 rounded-2xl font-semibold hover:scale-105 transition duration-300 shadow-2xl shadow-white/10">
               Enter Cortex
-            </button>
+            </a>
 
-            <button className="border border-slate-700 bg-slate-900/40 backdrop-blur-xl px-8 py-4 rounded-2xl hover:bg-slate-800 transition duration-300">
+            <a href="#intelligence" className="border border-slate-700 bg-slate-900/40 backdrop-blur-xl px-8 py-4 rounded-2xl hover:bg-slate-800 transition duration-300">
               Explore Intelligence Layer
-            </button>
+            </a>
 
           </div>
 

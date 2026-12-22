@@ -17,29 +17,29 @@ function Navbar() {
         <div className="hidden md:flex items-center gap-6 text-slate-300">
 
           <a
-            href="#"
+            href="#features"
             className="hover:text-white transition duration-300"
           >
             Features
           </a>
 
           <a
-            href="#"
+            href="/docs"
             className="hover:text-white transition duration-300"
           >
             Docs
           </a>
 
           <a
-            href="#"
+            href="#about"
             className="hover:text-white transition duration-300"
           >
             About
           </a>
 
-          <button className="bg-white text-black px-4 py-2 rounded-xl font-medium hover:scale-105 transition duration-300 shadow-lg shadow-white/10">
+          <a href="#/workspace" className="bg-white text-black px-4 py-2 rounded-xl font-medium hover:scale-105 transition duration-300 shadow-lg shadow-white/10">
             Login
-          </button>
+          </a>
 
         </div>
 
@@ -58,29 +58,29 @@ function Navbar() {
         <div className="md:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-6 py-6 space-y-4 text-slate-300">
 
           <a
-            href="#"
+            href="#features"
             className="block hover:text-white transition"
           >
             Features
           </a>
 
           <a
-            href="#"
+            href="/docs"
             className="block hover:text-white transition"
           >
             Docs
           </a>
 
           <a
-            href="#"
+            href="#about"
             className="block hover:text-white transition"
           >
             About
           </a>
 
-          <button className="w-full bg-white text-black py-3 rounded-xl font-medium mt-2">
+          <a href="#/workspace" className="block text-center w-full bg-white text-black py-3 rounded-xl font-medium mt-2">
             Login
-          </button>
+          </a>
 
         </div>
       )}

@@ -7,7 +7,7 @@ function WorkspacePreview() {
         {/* Heading */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold">
-            Intelligent Workspace
+            Workspace preview
           </h2>
 
           <p className="text-slate-400 mt-6 text-lg max-w-2xl mx-auto">
@@ -27,7 +27,7 @@ function WorkspacePreview() {
             <div className="w-3 h-3 rounded-full bg-green-400"></div>
 
             <div className="ml-6 text-slate-500 text-sm">
-              cortex.workspace.ai
+              Cortex · illustrative preview
             </div>
 
           </div>
@@ -77,7 +77,7 @@ function WorkspacePreview() {
 
               {/* Search Bar */}
               <div className="bg-slate-950/70 border border-slate-800 rounded-2xl px-6 py-4 text-slate-500">
-                Search enterprise knowledge with semantic understanding...
+                Search your indexed documents…
               </div>
 
               {/* Analytics Cards */}
@@ -85,31 +85,31 @@ function WorkspacePreview() {
 
                 <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6">
                   <p className="text-slate-500 text-sm">
-                    Retrieval Accuracy
+                    Similarity score (example)
                   </p>
 
                   <h3 className="text-4xl font-bold mt-4 text-cyan-300">
-                    98.2%
+                    0.86
                   </h3>
                 </div>
 
                 <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6">
                   <p className="text-slate-500 text-sm">
-                    Indexed Documents
+                    Example indexed documents
                   </p>
 
                   <h3 className="text-4xl font-bold mt-4">
-                    12M+
+                    3
                   </h3>
                 </div>
 
                 <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6">
                   <p className="text-slate-500 text-sm">
-                    Query Speed
+                    Example retrieval time
                   </p>
 
                   <h3 className="text-4xl font-bold mt-4">
-                    24ms
+                    24 ms
                   </h3>
                 </div>
 
@@ -119,7 +119,7 @@ function WorkspacePreview() {
               <div className="mt-8 bg-slate-950/60 border border-slate-800 rounded-2xl p-6">
 
                 <p className="text-slate-400">
-                  AI Retrieval Activity
+                  Illustrative retrieval activity
                 </p>
 
                 <div className="mt-6 space-y-4">
