@@ -24,7 +24,7 @@ function Navbar() {
           </a>
 
           <a
-            href="/docs"
+            href={import.meta.env.MODE === "pages" ? "https://github.com/rishikaguduri/cortex-ai-os#readme" : "/docs"}
             className="hover:text-white transition duration-300"
           >
             Docs
@@ -38,7 +38,7 @@ function Navbar() {
           </a>
 
           <a href="#/workspace" className="bg-white text-black px-4 py-2 rounded-xl font-medium hover:scale-105 transition duration-300 shadow-lg shadow-white/10">
-            Login
+            {import.meta.env.MODE === "pages" ? "Open demo" : "Login"}
           </a>
 
         </div>
@@ -65,7 +65,7 @@ function Navbar() {
           </a>
 
           <a
-            href="/docs"
+            href={import.meta.env.MODE === "pages" ? "https://github.com/rishikaguduri/cortex-ai-os#readme" : "/docs"}
             className="block hover:text-white transition"
           >
             Docs
@@ -79,7 +79,7 @@ function Navbar() {
           </a>
 
           <a href="#/workspace" className="block text-center w-full bg-white text-black py-3 rounded-xl font-medium mt-2">
-            Login
+            {import.meta.env.MODE === "pages" ? "Open demo" : "Login"}
           </a>
 
         </div>

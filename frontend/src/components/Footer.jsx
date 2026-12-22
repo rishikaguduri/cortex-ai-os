@@ -49,7 +49,7 @@ function Footer() {
               <div className="space-y-3 text-slate-400">
                 <a className="block hover:text-white transition" href="https://github.com/rishikaguduri/cortex-ai-os#readme">Documentation</a>
 
-                <a className="block hover:text-white transition" href="/docs">API Reference</a>
+                <a className="block hover:text-white transition" href={import.meta.env.MODE === "pages" ? "https://github.com/rishikaguduri/cortex-ai-os#api" : "/docs"}>API Reference</a>
 
                 <a className="block hover:text-white transition" href="https://github.com/rishikaguduri/cortex-ai-os/issues">Issues</a>
               </div>

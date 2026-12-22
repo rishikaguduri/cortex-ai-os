@@ -48,7 +48,7 @@ function Hero() {
         <div className="mt-10 flex flex-col sm:flex-row gap-4">
 
           <a href="#/workspace" className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:scale-105 transition duration-300 shadow-lg shadow-white/10">
-            Launch Workspace
+            {import.meta.env.MODE === "pages" ? "Try the live demo" : "Launch Workspace"}
           </a>
 
           <a href="#architecture" className="border border-slate-700 bg-slate-900/40 backdrop-blur-md px-6 py-3 rounded-xl hover:bg-slate-800 transition duration-300">

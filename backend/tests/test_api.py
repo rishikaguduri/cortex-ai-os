@@ -133,6 +133,35 @@ class CortexTests(unittest.TestCase):
             self.assertEqual(len(result.json()["sources"]), 1)
         self.assertFalse(self.client.get("/api/documents", headers=auth).json()[0]["indexed"])
 
+    def test_pdf_and_csv_ingestion(self):
+        from pypdf import PdfWriter
+        from pypdf.generic import DictionaryObject, NameObject, DecodedStreamObject
+
+        writer = PdfWriter()
+        page = writer.add_blank_page(width=612, height=792)
+        font = DictionaryObject({
+            NameObject("/Type"): NameObject("/Font"),
+            NameObject("/Subtype"): NameObject("/Type1"),
+            NameObject("/BaseFont"): NameObject("/Helvetica"),
+        })
+        page[NameObject("/Resources")] = DictionaryObject({
+            NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})
+        })
+        stream = DecodedStreamObject()
+        stream.set_data(b"BT /F1 12 Tf 40 700 Td (Cortex indexes PDF document text.) Tj ET")
+        page[NameObject("/Contents")] = stream
+        buffer = io.BytesIO()
+        writer.write(buffer)
+        auth = self.account()
+        pdf = self.client.post("/api/documents", headers=auth, files={"file": ("notes.pdf", buffer.getvalue(), "application/pdf")})
+        self.assertEqual(pdf.status_code, 201, pdf.text)
+        result = self.client.post("/api/search", headers=auth, json={"query": "PDF document text", "document_id": pdf.json()["id"]})
+        self.assertIn("Cortex indexes PDF", result.json()["sources"][0]["text"])
+        csv = self.client.post("/api/documents", headers=auth, files={"file": ("data.csv", b"project,status\nCortex,active", "text/csv")})
+        self.assertEqual(csv.status_code, 201, csv.text)
+        result = self.client.post("/api/search", headers=auth, json={"query": "Cortex active", "document_id": csv.json()["id"]})
+        self.assertIn("Cortex,active", result.json()["sources"][0]["text"])
+
     def test_docx_extraction(self):
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w") as archive:

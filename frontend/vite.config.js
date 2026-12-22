@@ -2,7 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === "pages" ? "./" : "/",
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
@@ -11,4 +12,4 @@ export default defineConfig({
       "/openapi.json": "http://127.0.0.1:8000",
     },
   },
-});
+}));

@@ -15,11 +15,19 @@ Cortex is a document knowledge workspace for indexing files, finding relevant ev
 
 Cortex runs without any paid API key in **local retrieval mode**. That mode uses deterministic hashed lexical vectors and returns relevant source passages, not generated LLM answers or neural semantic embeddings. Configure an embedding model and chat model to enable full RAG.
 
+## Try Cortex
+
+- **[Public browser demo](https://rishikaguduri.github.io/cortex-ai-os/)** (available when GitHub Pages has been enabled).
+- **[Full-stack setup](#quick-start-with-docker)** — authenticated workspace, persisted documents and optional AI models.
+- **[Project guide and architecture](docs/PROJECT_GUIDE.md)** · [Model setup](docs/MODEL_SETUP.md) · [Deployment guide](docs/DEPLOYMENT.md).
+
+The public demo uses the same style of lexical vector search locally in the browser. It does not run the Python backend, save accounts or call an LLM. Use the full application for persistent data and model integration.
+
 ## Workspace preview
 
 ![Cortex workspace with a retrieved answer and evidence](docs/workspace.png)
 
-[View mobile research history](docs/workspace-mobile.png). Screenshots show the working local demo with the bundled example document.
+[View mobile research history](docs/workspace-mobile.png). Screenshots show the working local application with the bundled example document. [View the public browser demo screenshot](docs/pages-demo.png).
 
 ## Architecture
 
@@ -86,7 +94,7 @@ For macOS/Linux, activate the environment with `source .venv/bin/activate`.
 
 The backend supports an OpenAI-compatible HTTP service that provides `/embeddings` and `/chat/completions`. You may use a compatible local server (for example Ollama with models installed) or a hosted provider. Model downloads and provider charges are separate from Cortex.
 
-Copy `.env.example` to `.env` for Docker, then fill the settings with values supported by your provider. For local development, export/set those environment variables in Terminal 1 before starting the backend.
+For a free local model option, follow the [Ollama model setup guide](docs/MODEL_SETUP.md). Copy `.env.example` to `.env` for Docker, then fill the settings with values supported by your provider. For local development, export/set those environment variables in Terminal 1 before starting the backend.
 
 | Environment variable | Purpose |
 |---|---|
@@ -135,7 +143,10 @@ Tests cover authentication, session invalidation, document validation, duplicate
 ```bash
 cd frontend
 npm ci
+npm test
+npm run lint
 npm run build
+npm run build:pages
 ```
 
 To verify the browser workflow locally, build the frontend first, then install Playwright in the backend environment and run the smoke script from the repository root:
@@ -146,7 +157,7 @@ python -m playwright install chromium
 python scripts/browser_smoke.py
 ```
 
-It starts a temporary backend with a fresh local database, registers a test account, uploads the example, checks retrieval and history, and verifies the mobile viewport. No real account or model API key is required.
+It starts a temporary backend with a fresh local database, registers a test account, uploads the example, checks retrieval and history, and verifies the mobile viewport. No real account or model API key is required. For the browser-only Pages build, run `python scripts/browser_pages_smoke.py` after `npm run build:pages`.
 
 ## Scope and limitations
 

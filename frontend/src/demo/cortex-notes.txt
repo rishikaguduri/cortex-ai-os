@@ -1,0 +1,9 @@
+Cortex AI OS is a knowledge workspace for document retrieval and evidence-backed research.
+
+The Cortex ingestion pipeline reads PDF, DOCX, TXT, Markdown and CSV files. The extracted document text is split into overlapping passages. Each passage is represented as a normalized vector and stored alongside its document identifier.
+
+Cortex retrieves evidence by converting a user's query into a vector and comparing it against the indexed passage vectors. Cosine similarity ranks the passages, and the highest-scoring relevant excerpts become the evidence for a response.
+
+The default local mode uses hashed lexical vectors and returns excerpts directly from indexed documents. A configured semantic embedding model can represent the meaning of passages. A configured chat model receives the question and retrieved evidence to produce a grounded response with numbered source references.
+
+Accounts have separate document libraries and query history. PostgreSQL is available in the container deployment, and SQLite supports a simple local development setup.

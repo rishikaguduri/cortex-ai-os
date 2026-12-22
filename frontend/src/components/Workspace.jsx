@@ -50,7 +50,7 @@ function Account({ onLogin }) {
   );
 }
 
-function Sources({ sources = [] }) {
+export function Sources({ sources = [] }) {
   if (!sources.length) return null;
   return (
     <section className="cx-sources">
@@ -70,7 +70,7 @@ function Sources({ sources = [] }) {
   );
 }
 
-function Answer({ result }) {
+export function Answer({ result }) {
   const modes = { generated: "Model-generated · verify citations", extractive: "Local evidence excerpts", "no-evidence": "No evidence" };
   return (
     <article className="cx-answer">

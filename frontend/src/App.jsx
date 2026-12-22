@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Workspace from "./components/Workspace";
+import DemoWorkspace from "./components/DemoWorkspace";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
@@ -20,7 +21,7 @@ function App() {
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
-  if (workspace) return <Workspace />;
+  if (workspace) return import.meta.env.MODE === "pages" ? <DemoWorkspace /> : <Workspace />;
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-hidden">
 
