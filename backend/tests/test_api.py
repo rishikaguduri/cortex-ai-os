@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from cortex import settings
 from cortex.ingestion import chunk_text, extract_text
 from cortex.main import app
-from cortex.retrieval import embed
+from cortex.retrieval import embed, ModelError
 from cortex.security import hash_password, verify_password
 
 
@@ -132,6 +132,52 @@ class CortexTests(unittest.TestCase):
             self.assertIn("[1]", result.json()["answer"])
             self.assertEqual(len(result.json()["sources"]), 1)
         self.assertFalse(self.client.get("/api/documents", headers=auth).json()[0]["indexed"])
+
+    def test_provider_embeddings_allow_missing_and_null_indices(self):
+        with patch.object(settings, "EMBEDDING_MODEL", "gemini-embedding-001"), \
+             patch("cortex.retrieval._model_request", return_value={
+                 "data": [{"embedding": [3, 0]}, {"index": None, "embedding": [0, 4]}],
+             }):
+            self.assertEqual(embed(["first", "second"]), [[1, 0], [0, 1]])
+        with patch.object(settings, "EMBEDDING_MODEL", "embedding-model"), \
+             patch("cortex.retrieval._model_request", return_value={
+                 "data": [{"index": 1, "embedding": [0, 4]}, {"index": 0, "embedding": [3, 0]}],
+             }):
+            self.assertEqual(embed(["first", "second"]), [[1, 0], [0, 1]])
+
+    def test_provider_rejects_invalid_embeddings(self):
+        cases = [
+            [{"embedding": [1, 0]}],
+            [{"index": 0, "embedding": [1, 0]}, {"index": 0, "embedding": [0, 1]}],
+            [{"index": 2, "embedding": [1, 0]}, {"embedding": [0, 1]}],
+            [{"embedding": [1, 0]}, {"embedding": [0, 1, 0]}],
+            [{"embedding": [1, 0]}, {"embedding": [float("nan"), 1]}],
+            [{"embedding": [1, 0]}, {"embedding": [0, 0]}],
+            [{"embedding": "01"}, {"embedding": [0, 1]}],
+        ]
+        for items in cases:
+            with self.subTest(items=items), patch.object(settings, "EMBEDDING_MODEL", "gemini-embedding-001"), \
+                 patch("cortex.retrieval._model_request", return_value={"data": items}):
+                with self.assertRaises(ModelError):
+                    embed(["first", "second"])
+
+    def test_gemini_compatible_upload_and_answer(self):
+        auth = self.account()
+        def provider(endpoint, payload):
+            if endpoint == "/embeddings":
+                return {"data": [{"embedding": [1.0, 0.0]} for _ in payload["input"]]}
+            self.assertEqual(endpoint, "/chat/completions")
+            return {"choices": [{"message": {"content": "Cortex uses PostgreSQL [1]."}}]}
+        with patch.object(settings, "EMBEDDING_MODEL", "gemini-embedding-001"), \
+             patch.object(settings, "CHAT_MODEL", "gemini-3.1-flash-lite"), \
+             patch.object(settings, "MODEL_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai"), \
+             patch("cortex.retrieval._model_request", side_effect=provider):
+            uploaded = self.upload(auth)
+            self.assertEqual(uploaded.status_code, 201, uploaded.text)
+            answer = self.client.post("/api/ask", headers=auth, json={"query": "Which database is used?"})
+            self.assertEqual(answer.status_code, 200, answer.text)
+            self.assertEqual(answer.json()["mode"], "generated")
+            self.assertEqual(answer.json()["sources"][0]["document_id"], uploaded.json()["id"])
 
     def test_pdf_and_csv_ingestion(self):
         from pypdf import PdfWriter

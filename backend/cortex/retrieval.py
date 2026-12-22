@@ -84,13 +84,32 @@ def embed(texts):
         batch = texts[start:start + 16]
         data = _model_request("/embeddings", {"model": settings.EMBEDDING_MODEL, "input": batch})
         try:
-            items = sorted(data["data"], key=lambda item: item["index"])
-            result = [normalize([float(v) for v in item["embedding"]]) for item in items]
-            if (len(result) != len(batch) or any(not v or not all(map(math.isfinite, v)) for v in result)
-                    or len({len(v) for v in result}) != 1):
-                raise ValueError("Invalid vector response")
+            items = data["data"]
+            if not isinstance(items, list) or len(items) != len(batch):
+                raise ValueError("Unexpected embedding count")
+            # Gemini's OpenAI-compatible API can omit index (or return null).
+            # Preserve response order for those entries, while honoring explicit
+            # indices and rejecting ambiguous, duplicate or out-of-range indices.
+            ordered = {}
+            for position, item in enumerate(items):
+                index = item.get("index")
+                if index is None:
+                    index = position
+                if type(index) is not int or not 0 <= index < len(batch) or index in ordered:
+                    raise ValueError("Invalid embedding index")
+                raw = item["embedding"]
+                if not isinstance(raw, list) or not raw or any(type(v) not in (int, float) for v in raw):
+                    raise ValueError("Invalid embedding values")
+                vector = [float(v) for v in raw]
+                if not all(map(math.isfinite, vector)) or not any(vector):
+                    raise ValueError("Invalid embedding vector")
+                ordered[index] = normalize(vector)
+            result = [ordered[i] for i in range(len(batch))]
+            dimensions = len(vectors[0]) if vectors else len(result[0])
+            if any(len(v) != dimensions or not all(map(math.isfinite, v)) or not any(v) for v in result):
+                raise ValueError("Invalid embedding dimensions or norm")
             vectors.extend(result)
-        except (KeyError, TypeError, ValueError, OverflowError) as exc:
+        except (AttributeError, KeyError, TypeError, ValueError, OverflowError) as exc:
             raise ModelError("Invalid embedding response") from exc
     return vectors
 
