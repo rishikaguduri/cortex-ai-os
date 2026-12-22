@@ -17,8 +17,9 @@ Cortex runs without any paid API key in **local retrieval mode**. That mode uses
 
 ## Try Cortex
 
-- **[Public browser demo](https://rishikaguduri.github.io/cortex-ai-os/)** (available when GitHub Pages has been enabled).
-- **[Full-stack setup](#quick-start-with-docker)** — authenticated workspace, persisted documents and optional AI models.
+- **[Live AI application](https://cortex-ai-os.onrender.com/)** — hosted React + FastAPI application with PostgreSQL, Gemini embeddings and generated answers with citations. Create a separate account to try it with a sample document. Free hosting may take a minute to wake up; model usage is subject to provider quotas. Do not upload confidential documents.
+- **[Public browser demo](https://rishikaguduri.github.io/cortex-ai-os/)** — no account required; browser-only lexical retrieval.
+- **[Full-stack setup](#quick-start-with-docker)** — run the application locally with Docker.
 - **[Project guide and architecture](docs/PROJECT_GUIDE.md)** · [Model setup](docs/MODEL_SETUP.md) · [Deployment guide](docs/DEPLOYMENT.md).
 
 The public demo uses the same style of lexical vector search locally in the browser. It does not run the Python backend, save accounts or call an LLM. Use the full application for persistent data and model integration.
